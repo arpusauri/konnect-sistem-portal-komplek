@@ -8,7 +8,7 @@ const INITIAL_ISSUES = [
       "Ada lubang besar di jalan depan rumah no 45-47, sudah seminggu dan membahayakan",
     location: "Blok C, Jalan Utama",
     photo: "https://via.placeholder.com/300?text=Jalan+Rusak",
-    status: "in-progress",
+    status: "Sedang Dikerjakan",
     reportedBy: "Pak Budi (Rumah C-45)",
     createdAt: "2026-08-01T10:30:00",
     updatedAt: "2026-08-04T14:20:00",
@@ -20,7 +20,7 @@ const INITIAL_ISSUES = [
       "Lampu di taman bermain sudah 3 hari tidak menyala, gelapan malam hari",
     location: "Taman Bermain, Kompleks Utama",
     photo: "https://via.placeholder.com/300?text=Lampu+Mati",
-    status: "reported",
+    status: "Diterima",
     reportedBy: "Ibu Siti (Rumah B-12)",
     createdAt: "2026-08-03T16:45:00",
     updatedAt: "2026-08-03T16:45:00",
@@ -32,7 +32,7 @@ const INITIAL_ISSUES = [
       "Engsel pintu gerbang utama sudah kendur, suara bising setiap dibuka tutup",
     location: "Gerbang Utama",
     photo: "https://via.placeholder.com/300?text=Gerbang+Rusak",
-    status: "completed",
+    status: "Selesai",
     reportedBy: "Pak Ahmad (Security)",
     createdAt: "2026-07-30T08:00:00",
     updatedAt: "2026-08-02T11:30:00",
@@ -44,11 +44,18 @@ const INITIAL_ISSUES = [
       "Saluran air di blok D menyebabkan banjir saat hujan, perlu dibersihkan segera",
     location: "Blok D, Saluran Utama",
     photo: "https://via.placeholder.com/300?text=Saluran+Tersumbat",
-    status: "assigned",
+    status: "Diperiksa",
     reportedBy: "Pak Rudi (Rumah D-8)",
     createdAt: "2026-08-02T13:20:00",
     updatedAt: "2026-08-04T09:15:00",
   },
+];
+
+const STATUS_OPTIONS = [
+  "Diterima",
+  "Diperiksa",
+  "Sedang Dikerjakan",
+  "Selesai",
 ];
 
 // ============================================
@@ -69,18 +76,111 @@ function FilterButton({ active, onClick, label, count }) {
   );
 }
 
-function StatusButton({ status, label, isActive, onClick }) {
-  const bgColor = isActive
-    ? "bg-indigo-600 text-white"
-    : "bg-gray-200 text-gray-700";
+function StatusBadge({ status }) {
+  const statusStyles = {
+    Diterima: "bg-yellow-200 text-yellow-800",
+    Diperiksa: "bg-blue-200 text-blue-800",
+    "Sedang Dikerjakan": "bg-orange-200 text-orange-800",
+    Selesai: "bg-green-200 text-green-800",
+  };
 
   return (
-    <button
-      onClick={onClick}
-      className={`w-full px-3 py-2 rounded-lg transition-all font-medium ${bgColor}`}
+    <span
+      className={`text-xs font-bold px-2 py-1 rounded ${statusStyles[status] || "bg-gray-200 text-gray-800"}`}
     >
-      {label}
-    </button>
+      {status}
+    </span>
+  );
+}
+
+function EditModal({ issue, onClose, onSave }) {
+  const [formData, setFormData] = useState(issue);
+
+  const handleChange = (field, value) => {
+    setFormData((prev) => ({ ...prev, [field]: value }));
+  };
+
+  return (
+    <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
+      <div className="bg-white rounded-lg shadow-xl max-w-2xl w-full max-h-96 overflow-y-auto">
+        <div className="p-6">
+          <div className="flex justify-between items-center mb-4">
+            <h3 className="text-2xl font-bold text-gray-800">Edit Pengaduan</h3>
+            <button
+              onClick={onClose}
+              className="text-gray-500 hover:text-gray-700 text-2xl"
+            >
+              ✕
+            </button>
+          </div>
+
+          <div className="space-y-4">
+            <div>
+              <label className="block text-sm font-semibold text-gray-700 mb-1">
+                Judul
+              </label>
+              <input
+                type="text"
+                value={formData.title}
+                onChange={(e) => handleChange("title", e.target.value)}
+                className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"
+              />
+            </div>
+
+            <div>
+              <label className="block text-sm font-semibold text-gray-700 mb-1">
+                Deskripsi
+              </label>
+              <textarea
+                value={formData.description}
+                onChange={(e) => handleChange("description", e.target.value)}
+                className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                rows="3"
+              />
+            </div>
+
+            <div>
+              <label className="block text-sm font-semibold text-gray-700 mb-1">
+                Lokasi
+              </label>
+              <input
+                type="text"
+                value={formData.location}
+                onChange={(e) => handleChange("location", e.target.value)}
+                className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"
+              />
+            </div>
+
+            <div>
+              <label className="block text-sm font-semibold text-gray-700 mb-1">
+                Pelapor
+              </label>
+              <input
+                type="text"
+                value={formData.reportedBy}
+                onChange={(e) => handleChange("reportedBy", e.target.value)}
+                className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"
+              />
+            </div>
+
+            <div className="flex gap-3 mt-6">
+              <button
+                onClick={() => onSave(formData)}
+                className="flex-1 bg-indigo-600 text-white py-2 rounded-lg font-semibold hover:bg-indigo-700"
+              >
+                Simpan
+              </button>
+              <button
+                onClick={onClose}
+                className="flex-1 bg-gray-300 text-gray-800 py-2 rounded-lg font-semibold hover:bg-gray-400"
+              >
+                Batal
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
   );
 }
 
@@ -88,10 +188,10 @@ function StatusButton({ status, label, isActive, onClick }) {
 // MAIN ADMIN COMPONENT
 // ============================================
 export default function Admin() {
-  // State ditaruh di dalam komponen Admin untuk prototype mandiri
   const [issues, setIssues] = useState(INITIAL_ISSUES);
   const [filter, setFilter] = useState("all");
   const [selectedIssue, setSelectedIssue] = useState(null);
+  const [editingIssue, setEditingIssue] = useState(null);
 
   const filteredIssues =
     filter === "all" ? issues : issues.filter((i) => i.status === filter);
@@ -114,10 +214,35 @@ export default function Admin() {
     }
   };
 
+  const handleDeleteIssue = (issueId) => {
+    if (window.confirm("Yakin ingin menghapus pengaduan ini?")) {
+      setIssues(issues.filter((issue) => issue.id !== issueId));
+      if (selectedIssue?.id === issueId) {
+        setSelectedIssue(null);
+      }
+    }
+  };
+
+  const handleEditSave = (updatedData) => {
+    setIssues(
+      issues.map((issue) =>
+        issue.id === updatedData.id
+          ? { ...updatedData, updatedAt: new Date().toISOString() }
+          : issue,
+      ),
+    );
+
+    if (selectedIssue?.id === updatedData.id) {
+      setSelectedIssue({ ...updatedData, updatedAt: new Date().toISOString() });
+    }
+
+    setEditingIssue(null);
+  };
+
   return (
     <div className="min-h-screen bg-gray-50 p-8">
       <div className="max-w-6xl mx-auto space-y-6">
-        <h2 className="text-3xl font-bold text-gray-800">📊 Admin Dashboard</h2>
+        <h2 className="text-3xl font-bold text-gray-800">Admin Dashboard</h2>
 
         <div className="grid grid-cols-1 lg:grid-cols-4 gap-4">
           {/* Filter Sidebar */}
@@ -130,86 +255,49 @@ export default function Admin() {
                 label="Semua"
                 count={issues.length}
               />
-              <FilterButton
-                active={filter === "reported"}
-                onClick={() => setFilter("reported")}
-                label="Dilaporkan"
-                count={issues.filter((i) => i.status === "reported").length}
-              />
-              <FilterButton
-                active={filter === "assigned"}
-                onClick={() => setFilter("assigned")}
-                label="Di-assign"
-                count={issues.filter((i) => i.status === "assigned").length}
-              />
-              <FilterButton
-                active={filter === "in-progress"}
-                onClick={() => setFilter("in-progress")}
-                label="Sedang Dikerjakan"
-                count={issues.filter((i) => i.status === "in-progress").length}
-              />
-              <FilterButton
-                active={filter === "completed"}
-                onClick={() => setFilter("completed")}
-                label="Selesai"
-                count={issues.filter((i) => i.status === "completed").length}
-              />
+              {STATUS_OPTIONS.map((status) => (
+                <FilterButton
+                  key={status}
+                  active={filter === status}
+                  onClick={() => setFilter(status)}
+                  label={status}
+                  count={issues.filter((i) => i.status === status).length}
+                />
+              ))}
             </div>
           </div>
 
           {/* Issues List */}
           <div className="lg:col-span-3 space-y-4">
             <div className="bg-white rounded-lg shadow p-6">
-              <h3 className="font-bold text-gray-800 mb-4">Daftar Issue</h3>
+              <h3 className="font-bold text-gray-800 mb-4">Daftar Pengaduan</h3>
               {filteredIssues.length === 0 ? (
                 <p className="text-center text-gray-600 py-8">
-                  Tidak ada issue dengan filter ini
+                  Tidak ada pengaduan dengan filter ini
                 </p>
               ) : (
                 <div className="grid gap-3 max-h-96 overflow-y-auto pr-2">
                   {filteredIssues.map((issue) => (
                     <div
                       key={issue.id}
-                      onClick={() => setSelectedIssue(issue)}
                       className={`p-4 rounded-lg cursor-pointer transition-all border-l-4 ${
                         selectedIssue?.id === issue.id
-                          ? "bg-indigo-50"
-                          : "bg-gray-50 hover:bg-gray-100"
-                      } ${
-                        issue.status === "reported"
-                          ? "border-yellow-500"
-                          : issue.status === "assigned"
-                            ? "border-blue-500"
-                            : issue.status === "in-progress"
-                              ? "border-orange-500"
-                              : "border-green-500"
+                          ? "bg-indigo-50 border-l-indigo-600"
+                          : "bg-gray-50 hover:bg-gray-100 border-l-gray-300"
                       }`}
+                      onClick={() => setSelectedIssue(issue)}
                     >
                       <div className="flex justify-between items-start mb-2">
-                        <h4 className="font-bold text-gray-800">
+                        <h4 className="font-bold text-gray-800 flex-1">
                           {issue.title}
                         </h4>
-                        <span
-                          className={`text-xs font-bold px-2 py-1 rounded ${
-                            issue.status === "reported"
-                              ? "bg-yellow-200 text-yellow-800"
-                              : issue.status === "assigned"
-                                ? "bg-blue-200 text-blue-800"
-                                : issue.status === "in-progress"
-                                  ? "bg-orange-200 text-orange-800"
-                                  : "bg-green-200 text-green-800"
-                          }`}
-                        >
-                          {issue.status === "in-progress"
-                            ? "Dikerjakan"
-                            : issue.status}
-                        </span>
+                        <StatusBadge status={issue.status} />
                       </div>
                       <p className="text-sm text-gray-600">
-                        📍 {issue.location}
+                        Lokasi: {issue.location}
                       </p>
                       <p className="text-sm text-gray-600">
-                        👤 {issue.reportedBy}
+                        Pelapor: {issue.reportedBy}
                       </p>
                     </div>
                   ))}
@@ -223,9 +311,12 @@ export default function Admin() {
         {selectedIssue && (
           <div className="bg-white rounded-lg shadow p-6">
             <div className="flex justify-between items-start mb-4">
-              <h3 className="text-2xl font-bold text-gray-800">
-                {selectedIssue.title}
-              </h3>
+              <div>
+                <h3 className="text-2xl font-bold text-gray-800">
+                  {selectedIssue.title}
+                </h3>
+                <StatusBadge status={selectedIssue.status} />
+              </div>
               <button
                 onClick={() => setSelectedIssue(null)}
                 className="text-gray-500 hover:text-gray-700 text-2xl"
@@ -277,45 +368,59 @@ export default function Admin() {
                 </div>
               </div>
 
-              <div className="bg-gray-50 p-4 rounded-lg">
-                <h4 className="font-bold text-gray-800 mb-4">Update Status</h4>
-                <div className="space-y-2">
-                  <StatusButton
-                    status="reported"
-                    label="Dilaporkan"
-                    isActive={selectedIssue.status === "reported"}
-                    onClick={() =>
-                      handleStatusUpdate(selectedIssue.id, "reported")
-                    }
-                  />
-                  <StatusButton
-                    status="assigned"
-                    label="Di-assign"
-                    isActive={selectedIssue.status === "assigned"}
-                    onClick={() =>
-                      handleStatusUpdate(selectedIssue.id, "assigned")
-                    }
-                  />
-                  <StatusButton
-                    status="in-progress"
-                    label="Sedang Dikerjakan"
-                    isActive={selectedIssue.status === "in-progress"}
-                    onClick={() =>
-                      handleStatusUpdate(selectedIssue.id, "in-progress")
-                    }
-                  />
-                  <StatusButton
-                    status="completed"
-                    label="Selesai"
-                    isActive={selectedIssue.status === "completed"}
-                    onClick={() =>
-                      handleStatusUpdate(selectedIssue.id, "completed")
-                    }
-                  />
+              <div className="bg-gray-50 p-4 rounded-lg space-y-4">
+                <div>
+                  <h4 className="font-bold text-gray-800 mb-3">
+                    Update Status
+                  </h4>
+                  <div className="space-y-2">
+                    {STATUS_OPTIONS.map((status) => (
+                      <button
+                        key={status}
+                        onClick={() =>
+                          handleStatusUpdate(selectedIssue.id, status)
+                        }
+                        className={`w-full px-3 py-2 rounded-lg transition-all font-medium ${
+                          selectedIssue.status === status
+                            ? "bg-indigo-600 text-white"
+                            : "bg-gray-200 text-gray-700 hover:bg-gray-300"
+                        }`}
+                      >
+                        {status}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="border-t pt-4">
+                  <h4 className="font-bold text-gray-800 mb-3">Moderasi</h4>
+                  <div className="space-y-2">
+                    <button
+                      onClick={() => setEditingIssue(selectedIssue)}
+                      className="w-full bg-blue-600 text-white px-3 py-2 rounded-lg font-medium hover:bg-blue-700 transition-all"
+                    >
+                      Edit Pengaduan
+                    </button>
+                    <button
+                      onClick={() => handleDeleteIssue(selectedIssue.id)}
+                      className="w-full bg-red-600 text-white px-3 py-2 rounded-lg font-medium hover:bg-red-700 transition-all"
+                    >
+                      Hapus Pengaduan
+                    </button>
+                  </div>
                 </div>
               </div>
             </div>
           </div>
+        )}
+
+        {/* Edit Modal */}
+        {editingIssue && (
+          <EditModal
+            issue={editingIssue}
+            onClose={() => setEditingIssue(null)}
+            onSave={handleEditSave}
+          />
         )}
       </div>
     </div>

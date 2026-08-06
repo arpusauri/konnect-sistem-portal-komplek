@@ -2,6 +2,7 @@ import { useState } from "react";
 import Home from "./components/Home";
 import Report from "./components/Report";
 import Admin from "./components/Admin";
+import logoConnect from "/assets/images/logo-konnect.jpeg";
 
 // 1. Initial Data Issues
 const INITIAL_ISSUES = [
@@ -35,7 +36,7 @@ const INITIAL_ISSUES = [
 const INITIAL_ANNOUNCEMENTS = [
   {
     id: 1,
-    title: "🧹 Kerja Bakti Massal Jelang Musim Hujan",
+    title: "Kerja Bakti Massal Jelang Musim Hujan",
     content:
       "Diharapkan kehadiran seluruh warga Blok A - Blok C pada hari Minggu jam 07.00 WIB untuk pembersihan saluran air.",
     date: "2026-08-04",
@@ -43,7 +44,7 @@ const INITIAL_ANNOUNCEMENTS = [
   },
   {
     id: 2,
-    title: "🦟 Jadwal Fogging Nyamuk DBD",
+    title: "Jadwal Fogging Nyamuk DBD",
     content:
       "Pelaksanaan fogging akan dilaksanakan hari Sabtu besok jam 08.00 WIB. Mohon warga menutup makanan.",
     date: "2026-08-02",
@@ -65,6 +66,11 @@ export default function App() {
             onClick={() => setCurrentView("home")}
             className="text-2xl font-bold cursor-pointer tracking-wide flex items-center gap-2"
           >
+            <img
+              src="/assets/images/logo-konnect.jpeg"
+              alt="Logo"
+              className="w-10 h-10 rounded-full"
+            />
             <span></span> Konnect
           </h1>
           <div className="flex gap-2">

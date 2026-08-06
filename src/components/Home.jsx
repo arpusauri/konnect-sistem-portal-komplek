@@ -22,18 +22,6 @@ export default function Home({ announcements = [], onNavigate }) {
             dengan mudah.
           </p>
           <div className="mt-6 flex flex-wrap gap-3">
-            <button
-              onClick={() => onNavigate("report")}
-              className="bg-white text-indigo-700 hover:bg-indigo-50 font-bold px-5 py-2.5 rounded-lg shadow-md transition-all active:scale-95 text-sm cursor-pointer"
-            >
-              📝 Buat Laporan Warga
-            </button>
-            <button
-              onClick={() => onNavigate("admin")}
-              className="bg-indigo-800/60 hover:bg-indigo-800 text-white font-semibold px-5 py-2.5 rounded-lg border border-indigo-400/30 transition-all text-sm cursor-pointer"
-            >
-              📊 Dashboard Admin
-            </button>
           </div>
         </div>
 
@@ -45,7 +33,7 @@ export default function Home({ announcements = [], onNavigate }) {
       <section className="bg-white p-6 sm:p-8 rounded-2xl border border-gray-100 shadow-sm space-y-6">
         <div className="flex justify-between items-center border-b border-gray-100 pb-4">
           <h2 className="text-xl font-bold text-gray-800 flex items-center gap-2">
-            <span>📌</span> Pengumuman Terbaru
+            <span></span> Pengumuman Terbaru
           </h2>
           <button
             onClick={() => onNavigate("report")}
@@ -72,7 +60,7 @@ export default function Home({ announcements = [], onNavigate }) {
                       {item.category}
                     </span>
                     <span className="text-xs text-gray-400">
-                      📅 {item.date}
+                      Tanggal {item.date}
                     </span>
                   </div>
                   <h3 className="font-bold text-gray-800 text-lg mb-2">
@@ -91,7 +79,7 @@ export default function Home({ announcements = [], onNavigate }) {
       {/* 🚨 KONTAK DARURAT KOMPLEK */}
       <section className="bg-white p-6 sm:p-8 rounded-2xl border border-gray-100 shadow-sm">
         <h2 className="text-lg font-bold text-gray-800 mb-4 flex items-center gap-2">
-          <span>🚨</span> Kontak Darurat Komplek
+          <span></span> Kontak Darurat Komplek
         </h2>
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
           <div className="p-4 bg-red-50 rounded-xl border border-red-100">
@@ -111,7 +99,7 @@ export default function Home({ announcements = [], onNavigate }) {
             <p className="text-base font-bold text-blue-900 mt-1">
               📞 0857-1122-3344
             </p>
-            <span className="text-[11px] text-blue-500">Pak Hendra</span>
+            <span className="text-[11px] text-blue-500">Pak Asep</span>
           </div>
 
           <div className="p-4 bg-emerald-50 rounded-xl border border-emerald-100">

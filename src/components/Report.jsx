@@ -55,23 +55,23 @@ export default function Report({ issues = [], setIssues }) {
     switch (status) {
       case "reported":
         return {
-          label: "📌 Baru Masuk",
+          label: "Diterima",
           bg: "bg-yellow-100 text-yellow-800 border-yellow-400",
         };
       case "assigned":
         return {
-          label: "👤 Diproses",
+          label: "Diproses",
           bg: "bg-blue-100 text-blue-800 border-blue-400",
         };
       case "in-progress":
         return {
-          label: "🛠️ Sedang Dikerjakan",
+          label: "Sedang Dikerjakan",
           bg: "bg-orange-100 text-orange-800 border-orange-400",
         };
       case "resolved":
       case "done":
         return {
-          label: "✅ Selesai",
+          label: "Selesai",
           bg: "bg-green-100 text-green-800 border-green-400",
         };
       default:
@@ -106,7 +106,7 @@ export default function Report({ issues = [], setIssues }) {
               : "border-transparent text-gray-500 hover:text-gray-700"
           }`}
         >
-          📝 Form Laporan
+          Form Laporan
         </button>
         <button
           onClick={() => setViewMode("history")}
@@ -116,7 +116,7 @@ export default function Report({ issues = [], setIssues }) {
               : "border-transparent text-gray-500 hover:text-gray-700"
           }`}
         >
-          📋 Riwayat Laporan ({issues.length})
+          Riwayat Laporan ({issues.length})
         </button>
       </div>
 
@@ -127,7 +127,7 @@ export default function Report({ issues = [], setIssues }) {
             <div className="mb-6 bg-green-50 border-l-4 border-green-500 p-4 rounded-lg shadow-sm transition-all">
               <div className="flex items-center justify-between">
                 <div className="flex gap-3 items-center">
-                  <span className="text-2xl">🎉</span>
+                  <span className="text-2xl"></span>
                   <div>
                     <h3 className="font-bold text-green-800">
                       Laporan Berhasil Terkirim!
@@ -150,7 +150,7 @@ export default function Report({ issues = [], setIssues }) {
 
           <div className="bg-white rounded-xl shadow-lg p-6 sm:p-8 border border-gray-100">
             <h2 className="text-2xl font-bold text-gray-800 mb-6 flex items-center gap-2">
-              <span>📝</span> Lapor Masalah Komplek
+              <span></span> Lapor Masalah Komplek
             </h2>
 
             <form onSubmit={handleSubmit} className="space-y-5">
@@ -220,7 +220,7 @@ export default function Report({ issues = [], setIssues }) {
                 type="submit"
                 className="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 rounded-lg transition-all shadow-md active:scale-[0.99] cursor-pointer text-sm"
               >
-                📤 Kirim Laporan Sekarang
+                Kirim 
               </button>
             </form>
           </div>
@@ -231,12 +231,12 @@ export default function Report({ issues = [], setIssues }) {
       {viewMode === "history" && (
         <div className="bg-white rounded-xl shadow-lg p-6 sm:p-8 border border-gray-100">
           <h2 className="text-xl font-bold text-gray-800 mb-6 flex items-center gap-2">
-            <span>📋</span> Daftar Laporan Warga
+            <span></span> Daftar Laporan Warga
           </h2>
 
           {issues.length === 0 ? (
             <div className="text-center py-12 text-gray-400">
-              <span className="text-4xl block mb-2">📭</span>
+              <span className="text-4xl block mb-2"></span>
               <p>Belum ada laporan yang masuk.</p>
             </div>
           ) : (
@@ -266,15 +266,15 @@ export default function Report({ issues = [], setIssues }) {
                     <div className="flex flex-wrap items-center justify-between gap-3 text-xs text-gray-500 pt-3 border-t border-gray-100">
                       <div className="flex flex-wrap gap-4">
                         <span>
-                          📍 <strong>Lokasi:</strong> {issue.location}
+                          <strong>Lokasi:</strong> {issue.location}
                         </span>
                         <span>
-                          👤 <strong>Pelapor:</strong> {issue.reportedBy}
+                          <strong>Pelapor:</strong> {issue.reportedBy}
                         </span>
                       </div>
                       {issue.createdAt && (
                         <span className="text-gray-400">
-                          🕒 {formatDate(issue.createdAt)}
+                          Tanggal {formatDate(issue.createdAt)}
                         </span>
                       )}
                     </div>
